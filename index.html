@@ -21,15 +21,15 @@
     <div class="card">Gerak<div class="nilai" id="gerak">-</div></div>
   </div>
 <script>
-  const URL_DB = "https://iotm11-33dbe-default-rtdb.asia-southeast1.firebasedatabase.app/";
+  const URL_DB = "https://iotm11-33dbe-default-rtdb.asia-southeast1.firebasedatabase.app/SENSOR.json";
   const info = document.getElementById("info");
 
   function tampil(d) {
     if (!d) { info.textContent = "Belum ada data"; return; }
     document.getElementById("suhu").textContent = d.suhu + " °C";
     document.getElementById("kelembapan").textContent = d.kelembapan + " %";
-    document.getElementById("cahaya").textContent = d.cahaya + " %";
-    document.getElementById("gerak").textContent = d.gerak;
+    document.getElementById("cahaya").textContent = d.cahaya;
+    document.getElementById("gerak").textContent = d.status_gerakan;
     info.textContent = "Update: " + new Date().toLocaleTimeString("id-ID");
   }
 
