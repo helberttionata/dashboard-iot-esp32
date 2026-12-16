@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard IoT</title>
+<style>
+  body { font-family: sans-serif; background: #111827; color: #f9fafb; margin: 0; padding: 24px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; max-width: 800px; margin: auto; }
+  .card { background: #1f2937; border-radius: 12px; padding: 20px; }
+  .nilai { font-size: 2rem; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Dashboard Sensor ESP32</h1>
+  <p id="info">Menghubungkan...</p>
+  <div class="grid">
+    <div class="card">Suhu<div class="nilai" id="suhu">-</div></div>
+    <div class="card">Kelembapan<div class="nilai" id="kelembapan">-</div></div>
+    <div class="card">Cahaya<div class="nilai" id="cahaya">-</div></div>
+    <div class="card">Gerak<div class="nilai" id="gerak">-</div></div>
+  </div>
+<script>
+  const URL_DB = "https://iotm11-33dbe-default-rtdb.asia-southeast1.firebasedatabase.app/Sensor.json";
+  const info = document.getElementById("info");
+
+  function tampil(d) {
+    if (!d) { info.textContent = "Belum ada data"; return; }
+    document.getElementById("suhu").textContent = d.suhu + " °C";
+    document.getElementById("kelembapan").textContent = d.kelembapan + " %";
+    document.getElementById("cahaya").textContent = d.cahaya + " %";
+    document.getElementById("gerak").textContent = d.gerak;
+    info.textContent = "Update: " + new Date().toLocaleTimeString("id-ID");
+  }
+
+  // Streaming realtime bawaan Firebase REST API
+  const stream = new EventSource(URL_DB);
+  stream.addEventListener("put", e => {
+    const msg = JSON.parse(e.data);
+    if (msg.path === "/") tampil(msg.data);
+  });
+  stream.onerror = () => info.textContent = "Koneksi terputus, mencoba lagi...";
+</script>
+</body>
+</html>
